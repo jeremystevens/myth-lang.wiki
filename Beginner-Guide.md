@@ -20,6 +20,7 @@ This guide will walk you through:
 - control flow
 - loops
 - functions
+- classes & objects
 - collections
 - modules
 - file I/O
@@ -279,6 +280,154 @@ Output:
 
 ```text
 30
+```
+
+---
+
+# 🧩 Classes & Objects
+
+MYTH Lang supports object-oriented programming using:
+- classes
+- methods
+- constructors
+- properties
+- object instances
+
+---
+
+## Creating a Class
+
+```python
+class Player
+
+    init name hp
+
+        this.name = name
+        this.hp = hp
+        this.alive = true
+
+    end
+
+end
+```
+
+This creates a reusable object blueprint.
+
+---
+
+## Creating an Object
+
+Create an object instance by calling the class:
+
+```python
+p = Player("Jeremy", 100)
+```
+
+---
+
+## Accessing Properties
+
+Properties use dot syntax.
+
+```python
+print p.name
+
+print p.hp
+```
+
+Output:
+
+```text
+Jeremy
+100
+```
+
+---
+
+## Methods
+
+Methods define object behavior.
+
+```python
+class Player
+
+    method greet()
+
+        print "Welcome " + this.name
+
+    end
+
+end
+```
+
+Call methods using dot syntax:
+
+```python
+p.greet()
+```
+
+---
+
+## Modifying Objects
+
+Objects are mutable.
+
+```python
+p.hp = p.hp - 25
+
+print p.hp
+```
+
+Output:
+
+```text
+75
+```
+
+---
+
+## Complete Example
+
+```python
+class Player
+
+    init name hp
+
+        this.name = name
+        this.hp = hp
+        this.alive = true
+
+    end
+
+    method take_damage amount
+
+        this.hp = this.hp - amount
+
+        if this.hp < 1 then
+            this.alive = false
+        end
+
+    end
+
+    method get_status()
+
+        return this.name + " HP:" + to_str(this.hp)
+
+    end
+
+end
+
+p = Player("Jeremy", 100)
+
+p.take_damage(30)
+
+print p.get_status()
+```
+
+Output:
+
+```text
+Jeremy HP:70
 ```
 
 ---

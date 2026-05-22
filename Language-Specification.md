@@ -34,6 +34,7 @@ MYTH Lang is a lightweight interpreted scripting language built around:
 - readable syntax
 - rapid scripting workflows
 - integrated IDE tooling
+- object-oriented programming support
 
 MYTH Lang emphasizes:
 - readability
@@ -68,11 +69,11 @@ The lexer converts source code into tokens before parsing.
 
 | Category | Examples |
 |---|---|
-| Keywords | `if`, `else`, `while`, `function`, `return` |
+| Keywords | `if`, `else`, `while`, `function`, `return`, `class`, `method`, `this` |
 | Identifiers | `score`, `player_name`, `total` |
 | Numbers | `10`, `42`, `-5` |
 | Strings | `"hello"` |
-| Operators | `+`, `-`, `*`, `/`, `==`, `>` |
+| Operators | `+`, `-`, `*`, `/`, `==`, `>`, `.` |
 | Delimiters | `(` `)` `[` `]` `{` `}` `,` |
 
 ---
@@ -120,6 +121,7 @@ player-name
 | BOOLEAN | `true` |
 | LIST | `[1, 2, 3]` |
 | DICTIONARY | `{"name": "Jeremy"}` |
+| OBJECT | `Player()` |
 | NULL | `null` |
 
 ---
@@ -197,6 +199,23 @@ Example:
 
 ```python
 if x > 5 and y < 10 then
+```
+
+---
+
+## Object Access Operator
+
+MYTH Lang uses dot syntax for:
+- properties
+- methods
+- object access
+
+Example:
+
+```python
+player.hp
+
+player.take_damage(10)
 ```
 
 ---
@@ -305,6 +324,233 @@ function add(a, b)
 end
 
 result = add(10, 20)
+```
+
+---
+
+# 🧩 Classes & Objects
+
+MYTH Lang supports object-oriented programming through:
+- classes
+- object instances
+- properties
+- methods
+- constructors
+- object mutation
+
+---
+
+## Class Declarations
+
+Classes are declared using the `class` keyword.
+
+Example:
+
+```python
+class Player
+
+    init name hp
+
+        this.name = name
+        this.hp = hp
+
+    end
+
+end
+```
+
+---
+
+## Constructors
+
+Constructors initialize objects during creation.
+
+MYTH Lang uses:
+
+```python
+init
+```
+
+inside classes as the constructor.
+
+Constructor parameters are written without parentheses.
+
+Example:
+
+```python
+class Enemy
+
+    init name hp
+
+        this.name = name
+        this.hp = hp
+
+    end
+
+end
+```
+
+Objects are instantiated using parentheses:
+
+```python
+enemy = Enemy("Goblin", 100)
+```
+
+---
+
+## Properties
+
+Objects store values using properties.
+
+Properties use dot syntax.
+
+Example:
+
+```python
+print enemy.name
+
+print enemy.hp
+```
+
+Properties are assigned using:
+
+```python
+this.property_name
+```
+
+Example:
+
+```python
+this.hp = hp
+```
+
+---
+
+## Methods
+
+Methods are declared using the `method` keyword.
+
+Example:
+
+```python
+class Player
+
+    method greet()
+
+        print "Welcome"
+
+    end
+
+end
+```
+
+Methods are called using dot syntax:
+
+```python
+player.greet()
+```
+
+---
+
+## this References
+
+Inside methods and constructors:
+
+```python
+this
+```
+
+refers to the current object instance.
+
+Example:
+
+```python
+this.hp = 100
+```
+
+`this` allows:
+- property access
+- property mutation
+- internal object state management
+
+---
+
+## Object Mutation
+
+Objects are mutable by default.
+
+Properties may be modified after creation.
+
+Example:
+
+```python
+player.hp = 50
+```
+
+Example:
+
+```python
+player.hp = player.hp - 25
+```
+
+---
+
+## Example Class
+
+```python
+class Player
+
+    init name hp
+
+        this.name = name
+        this.hp = hp
+        this.alive = true
+
+    end
+
+    method take_damage amount
+
+        this.hp = this.hp - amount
+
+        if this.hp < 1 then
+            this.alive = false
+        end
+
+    end
+
+    method get_status()
+
+        return this.name + " HP:" + to_str(this.hp)
+
+    end
+
+end
+```
+
+---
+
+## Object Instantiation
+
+Create objects using:
+
+```python
+p = Player("Jeremy", 100)
+```
+
+Access properties:
+
+```python
+print p.name
+
+print p.hp
+```
+
+Call methods:
+
+```python
+p.take_damage(30)
+
+print p.get_status()
 ```
 
 ---
@@ -475,6 +721,8 @@ Expressions support:
 - boolean logic
 - nested calls
 - grouped expressions
+- object properties
+- method calls
 
 Example:
 
@@ -539,6 +787,8 @@ Examples:
 - `for`
 - `foreach`
 - `function`
+- `class`
+- `method`
 
 ---
 
@@ -553,11 +803,14 @@ Indentation improves readability but is not syntactically required.
 Required for:
 - function calls
 - grouped expressions
+- object instantiation
 
 Examples:
 
 ```python
 add(10, 20)
+
+Player("Jeremy", 100)
 
 (x + y)
 ```
@@ -567,26 +820,32 @@ add(10, 20)
 # 🧪 Example Program
 
 ```python
-function greet(name)
+class Player
 
-    print "Hello " + name
+    init name hp
+
+        this.name = name
+        this.hp = hp
+
+    end
+
+    method greet()
+
+        print "Hello " + this.name
+
+    end
 
 end
 
-players = ["Alice", "Bob"]
+p = Player("Jeremy", 100)
 
-foreach player in players
-
-    greet(player)
-
-end
+p.greet()
 ```
 
 Output:
 
 ```text
-Hello Alice
-Hello Bob
+Hello Jeremy
 ```
 
 ---
